@@ -8,8 +8,9 @@ import {
 import { Observable } from 'rxjs';
 import { AuthService } from '../services/auth.service';
 
+/** Intercetor HTTP que adiciona automaticamente o cabeçalho Authorization: Bearer <token> */
 @Injectable()
-export class AuthInterceptor implements HttpInterceptor {
+export class JwtInterceptor implements HttpInterceptor {
   constructor(private auth: AuthService) {}
 
   intercept(

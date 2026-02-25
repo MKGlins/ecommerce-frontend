@@ -1,0 +1,9 @@
+<a [routerLink]="['/products', product.id]" class="product-card">
+  <div class="product-card__image">
+    <img [src]="imageUrl" [alt]="product.nome" loading="lazy" />
+  </div>
+  <div class="product-card__body">
+    <h3 class="product-card__title">{{ product.nome }}</h3>
+    <p class="product-card__price">{{ product.preco | currency:'EUR' }}</p>
+  </div>
+</a>

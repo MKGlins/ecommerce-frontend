@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
+import { LoginPayload } from '../../core/models/auth.models';
 
 @Component({
   selector: 'app-login',
@@ -28,9 +29,12 @@ export class LoginComponent {
 
     this.loading = true;
     this.error = null;
-    const { email, password } = this.form.value;
+    const payload: LoginPayload = {
+      email: this.form.value.email!,
+      password: this.form.value.password!,
+    };
 
-    this.auth.login(email!, password!).subscribe({
+    this.auth.login(payload).subscribe({
       next: () => {
         this.loading = false;
         this.router.navigate(['/products']);

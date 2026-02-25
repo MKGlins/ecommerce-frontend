@@ -1,0 +1,51 @@
+<ng-container *ngIf="product$ | async as product">
+  <div *ngIf="!product" class="product-details product-details--empty">
+    <p>Produto não encontrado.</p>
+    <button type="button" (click)="goBack()">Voltar ao catálogo</button>
+  </div>
+
+  <div *ngIf="product" class="product-details">
+    <button type="button" class="product-details__back" (click)="goBack()">
+      ← Voltar
+    </button>
+
+    <div class="product-details__main">
+      <div class="product-details__gallery">
+        <img
+          [src]="getImageUrl(product)"
+          [alt]="product.nome"
+          class="product-details__image"
+        />
+        <div
+          *ngIf="getGalleryImages(product).length > 1"
+          class="product-details__thumbnails"
+        >
+          <img
+            *ngFor="let img of getGalleryImages(product)"
+            [src]="img"
+            [alt]="product.nome"
+            class="product-details__thumb"
+          />
+        </div>
+      </div>
+
+      <div class="product-details__info">
+        <h1 class="product-details__title">{{ product.nome }}</h1>
+        <p class="product-details__price">{{ product.preco | currency:'EUR' }}</p>
+        <p *ngIf="product.categoria" class="product-details__meta">
+          Categoria: {{ product.categoria.nome }}
+        </p>
+        <p *ngIf="product.marca" class="product-details__meta">
+          Marca: {{ product.marca.nome }}
+        </p>
+        <p class="product-details__stock">
+          {{ product.stock > 0 ? product.stock + ' em stock' : 'Esgotado' }}
+        </p>
+        <div
+          class="product-details__description"
+          [innerHTML]="safeDescription(product.descricao)"
+        ></div>
+      </div>
+    </div>
+  </div>
+</ng-container>

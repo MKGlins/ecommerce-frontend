@@ -1,1 +1,53 @@
-<p>products works!</p>
+<div class="store">
+  <header class="store__header">
+    <h1>Catálogo de Produtos</h1>
+    <div class="store__filters">
+      <input
+        type="search"
+        [formControl]="searchControl"
+        placeholder="Pesquisar..."
+        class="store__search"
+      />
+      <select [formControl]="categoryControl" class="store__select">
+        <option [ngValue]="null">Todas as categorias</option>
+        <option *ngFor="let c of categories" [ngValue]="c.id">{{ c.nome }}</option>
+      </select>
+      <select [formControl]="brandControl" class="store__select">
+        <option [ngValue]="null">Todas as marcas</option>
+        <option *ngFor="let b of brands" [ngValue]="b.id">{{ b.nome }}</option>
+      </select>
+    </div>
+  </header>
+
+  <div *ngIf="loading" class="store__loading">A carregar...</div>
+
+  <div *ngIf="!loading && products.length === 0" class="store__empty">
+    Nenhum produto encontrado.
+  </div>
+
+  <div *ngIf="!loading && products.length > 0" class="store__grid">
+    <app-product-card
+      *ngFor="let product of products"
+      [product]="product"
+      [imageUrl]="productService.getImageUrl(product.imagemPrincipal || product.imagens?.[0]?.url)"
+    ></app-product-card>
+  </div>
+
+  <footer *ngIf="!loading && totalPages > 1" class="store__pagination">
+    <button
+      type="button"
+      [disabled]="currentPage <= 1"
+      (click)="goToPage(currentPage - 1)"
+    >
+      Anterior
+    </button>
+    <span>{{ currentPage }} / {{ totalPages }}</span>
+    <button
+      type="button"
+      [disabled]="currentPage >= totalPages"
+      (click)="goToPage(currentPage + 1)"
+    >
+      Próxima
+    </button>
+  </footer>
+</div>

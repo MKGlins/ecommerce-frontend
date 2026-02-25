@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
+import { RegisterPayload } from '../../core/models/auth.models';
 
 @Component({
   selector: 'app-register',
@@ -31,7 +32,9 @@ export class RegisterComponent {
     this.loading = true;
     this.error = null;
 
-    this.auth.register(this.form.value as any).subscribe({
+    const { nome, email, password, role } = this.form.value;
+    const payload: RegisterPayload = { nome: nome!, email: email!, password: password!, role };
+    this.auth.register(payload).subscribe({
       next: () => {
         this.loading = false;
         this.router.navigate(['/products']);
