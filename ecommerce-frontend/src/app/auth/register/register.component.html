@@ -1,0 +1,32 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <h2>Registar</h2>
+  <div>
+    <input formControlName="nome" placeholder="Nome" />
+    <small *ngIf="form.get('nome')?.invalid && form.get('nome')?.touched">
+      Nome obrigatório
+    </small>
+  </div>
+  <div>
+    <input formControlName="email" type="email" placeholder="Email" />
+    <small *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+      Email inválido
+    </small>
+  </div>
+  <div>
+    <input formControlName="password" type="password" placeholder="Password" />
+    <small *ngIf="form.get('password')?.invalid && form.get('password')?.touched">
+      Mínimo 6 caracteres
+    </small>
+  </div>
+  <div>
+    <select formControlName="role">
+      <option value="CLIENTE">Cliente</option>
+      <option value="VENDEDOR">Vendedor</option>
+    </select>
+  </div>
+  <button type="submit" [disabled]="loading || form.invalid">
+    {{ loading ? 'A carregar...' : 'Registar' }}
+  </button>
+  <div *ngIf="error" class="error">{{ error }}</div>
+  <a routerLink="/auth/login">Já tenho conta</a>
+</form>

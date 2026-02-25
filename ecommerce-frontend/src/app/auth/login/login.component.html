@@ -1,0 +1,20 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <h2>Entrar</h2>
+  <div>
+    <input formControlName="email" type="email" placeholder="Email" />
+    <small *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+      Email inválido
+    </small>
+  </div>
+  <div>
+    <input formControlName="password" type="password" placeholder="Password" />
+    <small *ngIf="form.get('password')?.invalid && form.get('password')?.touched">
+      Password obrigatória
+    </small>
+  </div>
+  <button type="submit" [disabled]="loading || form.invalid">
+    {{ loading ? 'A carregar...' : 'Entrar' }}
+  </button>
+  <div *ngIf="error" class="error">{{ error }}</div>
+  <a routerLink="/auth/register">Criar conta</a>
+</form>
